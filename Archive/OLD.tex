@@ -1,0 +1,506 @@
+
+\documentclass[lineno]{jfm}
+
+\usepackage{graphicx}
+%\usepackage{epstopdf,epsfig}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\hypersetup{
+    colorlinks = true,
+    urlcolor   = blue,
+    citecolor  = black,
+}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\RomanNumeralCaps}[1]
+\linenumbers
+
+
+% {\MakeUppercase{\romannumeral #1}}
+
+\title{The effect of bed slope on random wave evolution over coastal bathymetry}
+
+\author{Umniya {Al Khalili}\aff{1}
+  \corresp{\email{umniya.al-khalili18@imperial.ac.uk}},
+  Marios Christou \aff{1}
+ \and Ioannis Karmpadakis \aff{1}}
+
+\affiliation{\aff{1} Department of Civil and Environmental Engineering, Imperial College London, South Kensington Campus, London, SW7 2AZ, UK }
+
+\begin{document}
+\maketitle 
+
+\begin{abstract}
+Abstract to be included here. 
+\end{abstract}
+
+\begin{keywords}
+Surface gravity waves, wave breaking, shallow water flows
+\end{keywords}
+
+\section{Introduction}
+\label{ch:introduction}
+
+Linear ocean waves propagating from deep to shallow water undergo significant nonlinear evolution, resulting in a highly complex wave field in coastal waters \citep{Lamb1932}. Triad wave-wave interactions between pairs of primary wave components result in transfers of energy to other wave components \citep{Phillips1960,hasselmann1962nonlinear,longuet-higgins1962radiation,hasselmann1976parametric}. In deep water, these interactions are off-resonant, resulting in negligible energy transfers. However, in shallow water, resonant conditions are achieved, causing shifts of energy to the sub- and super-harmonic region. 
+
+Transfers to super-harmonic regions alters the shape of waves from a quasi-symmetrical profile in deep water to more skewed waves in shallow water, characterized by sharp crests and flat, broad troughs \citep{guza1982swash,elgar1985observations}. Moreover, the change in the phase of the different superharmonics during shoaling alter the wave asymmetry \citep{elgar1986nonlinear,doering1986shoaling,doering1995parametrization}. Although the utilisation of higher-order regular wave theories, such as that by \citet{stokes1847theory}, can predict the skewness of individual swell waves by incorporating higher order harmonics, they cannot predict wave asymmetry since the harmonic components of the individual high frequency waves remain phase-locked with the primary frequency. The forward pitching of waves, indicating a greater asymmetry or steepening of the wave face, is due to the phase-shifting of harmonics relative to the primary components \citep{elgar1986nonlinear,doering1986shoaling,doering1995parametrization}.
+
+Transfers of energy to the sub-harmonic region results in a growth of infragravity wave components. Their generation is largely driven by two mechanisms: the shoaling of bound long waves and the variable break point. To explain the former, consider the propagation of a primary wave in deep water. A bound long wave is generated in anti-phase with the envelope of the wave group \citep{biesel1952study, longuet-higgins1962phase,longuet-higgins1964radiation}. Physically, this wave may be considered as the equilibrium system response to variations in the radiation stresses on the time and length scales of the short-wave groups \citep{longuet-higgins1962phase,longuet-higgins1964radiation}. The constant lag of $\pi$ radians \citep{battjes2004shoaling}  means there should not be any transfer of energy from the primary wave to the bound wave. However, under wave shoaling, the incident long wave increasingly lags behind the wave group by an additional phase shift \citep{list1992model,dongeren1997absorbing,janssen2003long,battjes2004shoaling} resulting in energy transfer away from the primary waves to bound waves. These infragravity waves propagate to the beach as free waves. They are often reflected from the shoreline to form cross-shore standing waves \citep{guza1982swash}. This mechanism, referred to as the shoaling of bound long waves, or the envelope modulation of short-wave groups, dominates in mild slopes. 
+
+An alternative mechanism of infragravity wave generation is expected to dominate over steep slopes, namely, the variable breakpoint mechanism. The breaking of ocean waves causes a transfer of momentum to the water, resulting in radiation-stress induced dynamic setup \citep{symonds1982two}. In realistic ocean waves, the wave field consists of groups of varying heights, manifesting in an oscillation of the breakpoint location across the surf zone. Given that the movement of the breakpoint is in line with the wave group envelope, nearshore mean water level (low frequency) oscillations occur at the group frequency, referred to as surf beat \citep{baldock2012dissipation}. As such, these components are bound to the wave group. However, in shallow water, these bound low frequency waves can also be progressively ‘‘released’’ from the high frequency wave groups since these non-dispersive conditions correspond to those where the forced long wave satisfies the free wave dispersion relationship \citep{elgar1992observations,herbers1995infragravity-frequency,baldock2002long–wave,baldock2012dissipation}.
+
+Indeed, the occurrence of wave breaking is the dominant energy-dissipating process for short-waves in the nearshore \citep{battjes1978energy}. This results in a rapid decay of wave heights across the surf zone \citep{ting1994observation,ting1995dynamics}. The work of \citet{thornton1983transformation, thornton1986surf} define a statistical equilibrium between the concentration of wave energy through shoaling and dissipation through breaking. The occurrence of breaking acts to redistribute energy within the short-wave spectrum, often resulting in a flattening of the high-frequency tail. 
+
+Several studies demonstrate that significant losses of infragravity energy occur close to the shoreline both in the field \citep{ruessink1998bound, senechal2011wave, guedes2013observations}, experimentally \citep{battjes2004shoaling, van2007shoaling} and numerically \citep{van2007shoaling, ruju2012radiation}.  Part of the nearshore low frequency wave dissipation has been suggested to occur through nonlinear interactions that transfer energy from the low frequency waves back to high frequency components and is not generally attributed to frictional losses \citep{henderson2006nonlinear,thomson2006tidal,VanDongeren2007,de2014shoreline}. Recently, a numerical investigation \citep{de2016beach} has shown that this situation is characteristic of steep sloping beach conditions where low frequency waves interact with the high frequency components transferring energy to the superharmonic region. Others \citep{battjes2004shoaling,dong2009experimental,lara2011reynolds,lin2012infra,de2014shoreline} have observed breaking of infragravity waves due to infragravity–infragravity interactions which cause them to steepen to form ‘‘bore-like’’ infragravity wave fronts, which become unstable and break. The work of \citet{padilla2017transfer} also finds that the steepening of infragravity waves may be attributed to interactions between the primary wave component and the wave group. High frequency broken waves may focus, described as bore-bore capture of short waves by \citet{senechal2001observation} and \citet{van2007shoaling} and bore merging by \citet{tissier2015infragravity}. The negative focusing of these components results in destructive interference and a dissipation of energy through turbulence. Conversely, the constructive focusing can act to amplify infragravity wave crests \citep{padilla2017transfer}, causing them to destabilise and break. 
+
+
+In light of the complex nonlinearities at play, obtaining closed form expressions for the probability density function of surface elevations and kinematics is challenging. In the context of surface elevations, \citet{bitner1980non} first described the influence of sloping beds on field waves propagating in shallow water, acting to deviate the statistics from a Gaussian distribution. This was later confirmed by \citet{cherneva2005probability} and \citet{teutsch2020statistical}. \citet{klahn2021statisticala} and \citet{klahn2021statisticalb} explain that the deviation from Gaussian statistics is heightened in steeper waves for both surface elevation and kinematics of waves in deep water. Thus, \citet{longuet-higgins1963effect} describes the distribution of the displacement of the water surface using a Gram-Charlier series. This method has been extended by \citet{sultan1993irregular} and \citet{cieslikiewicz1993stochastic} to the statistical distribution of water-particle velocity. However, the work of \citet{sultan1993irregular} on directional wave fields in shallow water, has shown that the Gram-Charlier series is less effective at capturing the distribution of velocities compared to the Gaussian probability distribution. The numerical simulations of \citet{toffoli2012statistics} explain that the distribution of surface fluid velocities only deviate from a Gaussian distribution for long-crested seas, where modulational instabilities may be present. An alternative analytic distribution is proposed by \citet{song2000statistical} correct to second-order. However, much of the present work consider flat bed configurations, thus neglecting the effects of wave shoaling and depth-induced wave breaking, characteristic of coastal environments. 
+
+The deviation of statistics from Gaussian may be investigated by considering the skewness and kurtosis. The understanding of the evolution of skewness of waves indicates the extent of their asymmetry, critical to the occurrence of wave breaking and associated with greater loads on coastal infrastructure \citep{janssen2004interaction}. Similarly, the kurtosis provides a measure for the likelihood of rogue wave events, which may be damaging to vessels and structures. The pioneering work of \citet{elgar1985observations} investigated the skewness and kurtosis of the surface elevation of shoaling waves in the field through bispectral analysis. Their work has shown an increase in the skewness and kurtosis with reducing water depth, followed by reductions in very shallow water where notable breaking dissipation occurs. This was later confirmed by the experimental findings of \citet{trulsen2012laboratory} who outline the presence of local maximum in the skewness and kurtosis of the surface elevation in shallow water. Similar conclusions were made numerically by \citet{majda2019statistical} and \citet{zhang2019statistics}; and experimentally by \citet{kashima2014estimation}, \citet{bolles2019anomalous} and \citet{moore2020anomalous}. However, studies on the statistics of wave kinematics, particularly in coastal areas, are more limited. Recently,  \citet{trulsen2020extreme} and \citet{lawrence2022extreme} found that the kurtosis of the horizontal velocity may be different from that of the surface elevation when considering waves over a shoal. Furthermore, \citet{zhang2024kinematics} have observed negative skewness of velocities and accelerations, unlike surface elevations which generally exhibit a positive skewness. \citet{alberello2016non} explains that this is caused by second-order effects associated with the set-down imposed by subharmonic components in the proximity of the most energetic wave group. 
+
+ 
+ Much work has been done on understanding the physical mechanisms of wave field evolution, with several works investigating the implications of these effects in the context of surface elevation statistics \citep{cherneva2005probability, tayfun2006statistics, Toffoli2007, Toffoli2009, Cherneva2009, Latheef2013, Gibson2014, karmpadakis2019laboratory, karmpadakis2019wave}. Nonetheless, there is a gap in existing literature on understanding the implications of these effects in the context of wave kinematics. This work achieves this through an extensive numerical data set of irregular waves propagating over variable planar bed slopes, as presented in Section \ref{ch:setup}. As such, the aim of this work is two fold: to provide physical insight into the mechanisms of wave evolution in coastal waters and to deduce the implications of these on wave statistics. The former is achieved in Section \ref{ch:spectra} by investigating the evolution of energy spectra of both surface elevations and wave kinematics, with a detailed breakdown on the nature of nonlinear interactions that occur. Once this is established, the influence of these interactions into the evolution of integral parameters and zero-crossing statistics of both surface elevations and kinematics, is defined in Section \ref{ch:integral} and Section \ref{ch:zerocross}, respectively. More specifically, we analyse the influence of the offshore sea-state conditions and underlying bed slope, on the characteristics of the wave field evolution. Overall, this work provides a complete description of the evolution of the irregular wave fields in coastal waters over variable planar bathymetry.
+
+
+
+
+\section{Numerical set-up and validation} 
+\label{ch:setup}
+Numerical simulations of uni-directional waves propagating over variable planar bed slopes are conducted using SWASH 10.01 \citep{zijlema2011swash}. SWASH is a nonlinear and fully dispersive non-hydrostatic wave-flow model based on the solution of the nonlinear shallow water equations. Its integration of a non-hydrostatic equation of vertical motion into the NLSWE renders its solution equivalent to that of the Reynolds-averaged Navier-Stokes equations. The accuracy of SWASH to model the nonlinear transformation and breaking of sea-swell waves has been established by \citep{Smit2013,smit2014non-hydrostatic}. Similar conclusions were also made by \citep{rijnsdorp2014non-hydrostatic, de2016beach,fiedler2019offshore} in the context of infragravity wave dynamics. Its effectiveness at modelling wave kinematics has also recently been shown by \citet{AlKhalili2025kinematics}.  
+
+\begin{figure}
+	\centerline{\includegraphics[width=\textwidth]{SWASH_schematic_field.png}}
+	  \caption{Schematic of the numerical set-up, where $x$ is a function of the bed slope. \citet{AlKhalili2025kinematics} }
+      \label{fig:SWASH_schematic} 
+\end{figure}
+
+The data set utilised in the present work is an extension of that presented in \citet{AlKhalili2025regular} and \citet{AlKhalili2025kinematics}. The numerical set-up is shown in Figure \ref{fig:SWASH_schematic}, with the bathymetry consisting of a flat bed region of length \SI{200}{\meter} followed by a variable uniform bed slope extending beyond the shoreline. Five bed slope configurations are investigated: 1:10, 1:15, 1:30, 1:50 and 1:80. Reflections are minimised through the use of a weakly reflective boundary and Sommerfeld radiation condition at the inflow and outflow boundary, respectively. The properties of the simulations follow from the findings of the sensitivity analysis of  \citet{AlKhalili2025regular}. As such, 60 grid points per peak offshore wavelength are utilised in the horizontal mesh and 10 non-equidistant layers are utilised in the vertical mesh. Given the importance of effects occurring close to the free surface \citep{flores2017dynamics}, a higher resolution of layers is incorporated higher in the water column to ensure accurate depth-resolution at this location. Bed friction is modelled using the Manning's roughness coefficient, $n=$  \SI{0.019}{\meter^{-1/3}\second}, as recommended by \citet{2024swash}. Only the vertical eddy viscosity is modelled, in light of the limited role of the horizontal component in coastal waters. This is achieved through the $k-\epsilon$ model \citep{spalding1974combustion}. Additionally, breaking effects, modelled in SWASH using the hydrostatic front approach, are considered using the default breaking initiation and termination parameters $\alpha=0.6$ and $\beta=0.3$, respectively. 
+
+To allow for a complete description of the wave evolution in the domain of interest, the data is sampled at 80 spatial locations ($G1-G80$), with five offshore gauges ($G1-G5$) and 75 gauges ($G6-G80$) uniformly distributed from $x=$ \SI{200}{\meter} to the shoreline. These are shown in Figure \ref{fig:SWASH_schematic}. In the time domain, sampling is done at a rate of $F_s=$ \SI{12.8}{Hz}. Simulations are conducted using a 1:100 length scale Froude similarity. However, for applicability, all results presented are converted to field scale. Full details of the numerical model and its implementation are provided in \citet{AlKhalili2025regular}. Validation of the numerical set-up in the context of surface elevations and kinematics has been established by \cite{AlKhalili2025regular} and \cite{AlKhalili2025kinematics}, respectively. 
+
+
+21 irregular sea-states are modelled, as illustrated in Table \ref{table:random_wc}. These can be categorised into four groups, with each group consisting of sea-states with the same spectral peak period, $T_p$. Within each group, the offshore sea-state steepness, $S_p$, defined as:
+\begin{equation}
+    S_p= \frac{2\pi H_{s}} {g {T_p}^2},
+\end{equation}
+    where $H_s$ is the significant wave height and $g$ is the acceleration due to gravity, is incrementally increased with a step size of $\Delta S_p\approx0.01$. Hence, a broad range of sea-states are modelled, from near linear seas to extreme sea-states. Following from the guidance of \cite{Jonathan1997}, to reflect realistic storm conditions, these are generated using a JONSWAP spectrum \citep{hasselmann1973measurements} with a peak enhancement factor of $\gamma=2.5$. Each sea-state is modelled using 20 random realisations (seeds), each approximately 3 hours in field scale. This ensures the generation of approximately 20,000 waves per sea-state, allowing for statistical extremes to be inferred. Each realisation is defined stochastically with the initial phases uniformly distributed in [0,$2\pi$), in line with the method of \citet{karmpadakis2019laboratory}.
+    
+\begin{table}
+\begin{center}
+\begin{tabular}{ cccccc } 
+ \hline
+ \setlength\extrarowheight{5pt}
+Sea-state &  $T_p [s]$ &  $H_{s} [m]$  &  $S_p= \frac{2\pi H_{s}} {g {T_p}^2} [-] $ &  $\frac{H_{s} k_p}{2} [-] $ &$ k_pd [-]$ \\
+ \hline
+A1 & \multirow{6}{*}{12} & 2.3 & 0.01 & 0.035 & \multirow{6}{*}{1.53-0} \\
+A2 & & 4.6 & 0.02 & 0.070 &  \\
+A3 & & 6.8 & 0.03 & 0.105 &  \\
+A4 & & 9.1 & 0.04 & 0.140 &  \\
+A5 & & 11.1 & 0.05 & 0.170 &  \\
+A6 & & 12.4 & 0.06 & 0.190 &  \\
+ \hline
+B1 & \multirow{6}{*}{14} & 2.9 & 0.01 & 0.035 & \multirow{6}{*}{1.22-0} \\
+B2 & & 5.7 & 0.02 & 0.070 &  \\
+B3 & & 8.6 & 0.03 & 0.105 &  \\
+B4 & & 11.5 & 0.04 & 0.140 &  \\
+B5 & & 13.9 & 0.05 & 0.170 &  \\
+B6 & & 15.6 & 0.05 & 0.190 &  \\
+ \hline
+C1 & \multirow{5}{*}{16} & 3.4 & 0.01 & 0.035 & \multirow{5}{*}{1.02-0} \\
+C2 & & 6.9 & 0.02 & 0.070 &  \\
+C3 & & 10.3 & 0.03 & 0.105 &  \\
+C4 & & 13.7 & 0.04 & 0.140 &  \\
+C5 & & 16.7 & 0.05 & 0.170 &  \\
+ \hline
+D1 & \multirow{4}{*}{18} & 4.0 & 0.01 & 0.035 & \multirow{4}{*}{0.88-0} \\
+D2 & & 8.0 & 0.02 & 0.070 &  \\
+D3 & & 11.9 & 0.03 & 0.105 &  \\
+D4 & & 15.9 & 0.04 & 0.140 &  \\
+
+\hline
+
+\end{tabular}
+\caption{Random wave cases} \label{table:random_wc}
+\end{center}
+\end{table}
+
+\section{Energy spectra}
+\label{ch:spectra}
+
+\subsection{Spectral evolution}
+\label{ch:spectalevolution}
+This section addresses how the energy content of waves evolves in coastal waters. More specifically, comparisons will be made between the energy spectra of the water surface elevation, $S_{\eta\eta}$, the horizontal velocity, $S_{uu}$. and the vertical velocity, $S_{ww}$, where the kinematics are both measured at the free surface. The spectra are nondimensionalised by the peak frequency $f_p = 1/T_p$ and their associated zero-th order spectral moment, $m_0$, where the n-th order spectral moment, $m_n$, is defined as
+
+\begin{equation}
+\label{eq:m0}
+    m_0(X) = \int_0^\infty \omega^n S_{xx}(\omega) d\omega,
+\end{equation}
+where ${x}$ refers to the random variable of interest ($\eta$, $u$ or $w$) and $S_{xx}$ is the omni-directional spectral density function of variable $x$ measured at the free surface. 
+
+Figure \ref{fig:spectra_kpd} shows the influence of the effective water depth, $k_pd$, on the normalised omni-directional energy spectrum associated with the (a) surface elevation, $S_{\eta\eta}$, (b) horizontal velocity, $S_{uu}$ and (c) vertical velocity, $S_{ww}$. The spectra are shown in logarithmic scale to facilitate clearer depictions of the spectral evolution. Firstly, considering the surface elevation spectrum, shown in Figure \ref{fig:spectra_kpd} (a), with reducing $k_pd$, energy shifts from the peak to the sub- and super-harmonic region. This is caused by triad wave-wave interactions occurring during the shoaling of random wave fields \citep{madsen1993bound}. In shallower water, $k_pd=0.4$, the occurrence of wave breaking at this location results in a dissipation of energy, particularly evident in the high-frequency region ($f/f_p \approx 2$). Conversely, sub-harmonic energy does not experience dissipative effects following breaking onset. Instead, notable increases are observed in shallow water. The evolution of the horizontal velocity spectrum, $S_{uu}$, follows similar trends to that of the surface elevation spectrum, such that wave interactions facilitate the transfer of energy to form sub- and super-harmonic peaks, up to the initiation of wave breaking where notable high frequency energy is dissipated.  Finally, considering the vertical velocity spectrum, $S_{ww}$, shown in Figure \ref{fig:spectra_kpd} (c), the trends in its evolution demonstrates differences compared to that of $S_{\eta \eta}$ and $S_{uu}$. The reduction in effective water depth acts to flatten the shape of the spectrum such that energy is more uniformly distributed across the frequency range. This reflects the lack of dispersion in shallower water, and is observed through strongly elliptical particle orbits \citep{holthuijsen2010waves}. Also to note, there is no notable energy in the low frequency region. \citet{herbers1994infragravity} explains that infragravity motions are primarily horizontal, forced by wave groups; however, the vertical velocity associated with such long-duration motions is negligible. 
+
+\begin{figure}
+	\centering
+		\includegraphics[scale=1]{Spectra_contour_S130_Tp1.4_Sp0.03_norm.pdf}
+	  \caption{Contour of normalised energy spectra, (a) $S_{\eta\eta}f_p/m_0$, (b) $S_{uu}f_p/m_0$ and (c) $S_{ww}f_p/m_0$ for sea-state B3 propagating over bed slope 1:30. }\label{fig:spectra_kpd} 
+\end{figure}
+
+The next aspect to address is how the evolution of the spectra of wave kinematics changes for sea-states of increasing steepness. Figure \ref{fig:spectra_sp} considers the normalized energy spectra at $k_pd=0.6$. Following from the results presented in Figure \ref{fig:spectra_kpd}, the evolution of $S_{\eta \eta}$ and $S_{uu}$ with sea-state steepeness, shown in Figure \ref{fig:spectra_sp} (a) and (b), respectively, are similar. In the mildest sea-states, $S_p=0.01$, the shape of the spectra of surface elevation and horizontal velocity is concentrated around the spectral peak. As steepness is increased to $S_p=0.03$, a growth in sub- and super-harmonic energy is observed, combined with a reduction at the spectral peak. This is both due to nonlinear energy transfers as well as the start of wave breaking. The influence of wave breaking is further magnified in extreme seas, $S_p=0.05$, where a further reduction in the peak is observed along with a dissipation around the high frequency trail. Conversely, no net dissipation of infragravity energy is observed during the breaking process. Instead, a growth is observed with increasing sea-state steepness. This is due to greater magnitude of nonlinear interactions in increasingly nonlinear seas \citep{elgar1985wave}. Physically, in the context of horizontal velocities, this is observed as a greater magnitude of drift in steeper seas \citep{ardhuin2009observation}. Considering the vertical velocity spectrum, shown in Figure \ref{fig:spectra_sp} (c), differences in its evolution are present compared to spectra of surface elevation and horizontal velocity. The presence of higher harmonic energy around twice the peak frequency is notable even in mild seas, $S_p=0.01$. As the sea-state steepness is increased, a broadening of the spectral shape is observed, driven by the combined reduction in energy around the peak and a marginal growth in the high frequency tail. In the steepest sea-states, $S_p=0.05$, a dissipation of energy is observed around the secondary peak in the high frequency range driven by breaking effects.  
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Spectra_S130_Tp1.4_norm.pdf}
+    \caption{Normalised omni-directional energy spectrum associated with (a) water surface elevation, $\eta$, (b) horizontal velocity, $u$ and (c) vertical velocity, $w$, at $k_pd=0.6$ for sea-states B propagating over bed slope 1:30. The colour of the line corresponds to the sea-state steepness, $S_p$. }
+    \label{fig:spectra_sp}
+\end{figure}
+
+The final aspect to address in relation to the shape of the energy spectra is the influence of the bed slope. This is considered in Figure \ref{fig:spectra_slope_kpd1.0} for sea-state B3 in $k_pd=1.0$ located within the shoaling region. Given that comparisons are conducted across bathymetries at a single $k_pd$ location, this is associated with a greater spatial propagation distance from the inlet in milder slopes compared to sleeper slopes. For all the spectra considered: surface elevation, horizontal velocity and vertical velocity shown in Figure \ref{fig:spectra_slope_kpd1.0} (a), (b) and (c), respectively, steeper slopes are associated with less energy at the spectral peak and marginally more in the sub- and super-harmonic region. This indicates a stronger extent of nonlinear wave interactions in steeper bathymetries, resulting in a greater transfer of energy from the peak to other harmonics.
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Spectra_Tp1.4_Sp0.03_kpd1.0.pdf}
+    \caption{Normalised omni-directional energy spectrum associated with (a) water surface elevation, $\eta$, (b) horizontal velocity, $u$ and (c) vertical velocity, $w$, at $k_pd=0.6$ for sea-state B3. The colour of the line corresponds to the bed slope gradient. }
+    \label{fig:spectra_slope_kpd1.0}
+\end{figure}
+
+
+Conversely, Figure \ref{fig:spectra_slope_kpd0.6} considers spectra within the surf zone in $k_pd=0.6$. At this location, for the spectra of surface elevation and horizontal velocity, shown in Figure \ref{fig:spectra_slope_kpd0.6} (a) and (b), respectively, milder slopes are associated with broader spectral shapes such that less energy is concentrated around the spectral peak and more is observed in the sub- and super-harmonic region, which is in contrast to the observations of Figure \ref{fig:spectra_slope_kpd1.0}. Mild bathymetries are associated with a wider surf zone compared to steeper slope configurations, resulting in a greater extent of energy transfers following breaking onset. Similar findings are observed for the spectra of vertical wave velocities, as shown in Figure \ref{fig:spectra_slope_kpd0.6} (c) such that milder slopes have a lower spectral peak and a broader tail at the high frequency range. As such, it may be concluded that although steeper bed slopes exhibit stronger nonlinear evolution within the shoaling region, the wider surf zone in milder bed slopes results in a broader spectra in shallower water depths for such bathymetries. 
+
+Moreover, for all spectra considered, the high frequency peak is observed at a marginally lower frequency in milder slopes compared to steep slopes. This is associated with a slower rate at which second-order interaction kernels form in milder slopes. Thus, the mechanism for spectral energy transfer to generate higher harmonics across different bathymetries is physically different, resulting in variations in the evolution of the spectral tail. Further justification to this observation is the evolution of the wave number. In milder slopes, the wave number changes more gradually, resulting in a more gradual formation of sum terms. As a result, the nature of the interactions, in terms of the wave numbers involved, is altered, resulting in a downshift of the high frequency peak. This hypothesis will be further supported in Section \ref{ch:bispectra}.
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Spectra_Tp1.4_Sp0.03_kpd0.6.pdf}
+    \caption{Normalised omni-directional energy spectrum associated with (a) water surface elevation, $\eta$, (b) horizontal velocity, $u$ and (c) vertical velocity, $w$, at $k_pd=0.6$ for sea-state B3. The colour of the line corresponds to the bed slope gradient. }
+    \label{fig:spectra_slope_kpd0.6}
+\end{figure}
+
+To investigate the nature of wave interactions further, the rate of energy transfer between different frequencies in the spectrum is considered. To quantify this, the parameter $\Delta S_{\eta\eta}f_p/m_0$ is computed by considering the variation in the normalised energy content $S_{\eta\eta}f_p/m_0$ with reducing effective water depth, for each frequency in the spectrum. Hence values of $\Delta S_{\eta\eta}f_p/m_0 < 1$ indicate a loss of energy whereas a value of $\Delta S_{\eta\eta}f_p/m_0>1$ indicates a gain of energy at a given frequency, relative to the reduction in $k_pd$. The variation in $\Delta S_{\eta\eta}f_p/m_0$ is illustrated in Figure \ref{fig:delta_spec} as a function of the effective water depth, $k_pd$, and the normalised frequency, $f/f_p$. The results shown correspond to sea-state B3 propagating over a bed slope of (a) S1:10 and (b) S1:80. 
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Periodogram_Tp1.40_Sp0.03.pdf}
+   \caption{Difference in the normalised energy spectrum, $\Delta S_{\eta\eta}f_p/m_0$ as a function of the effective water depth, $k_pd$, and the normalised frequency, $f/f_p$. The results shown correspond to sea-state B3 propagating over a bed slope of (a) S1:10 and (b) S1:80. }
+   \label{fig:delta_spec}
+\end{figure}
+
+If we begin by considering the evolution of $\Delta S_{\eta\eta}f_p/m_0$ in steep slopes, as shown in Figure \ref{fig:delta_spec} (a), we observe three distinct frequency regimes, as shown by the dashed lines. At frequencies near the peak frequency, $0.7<f/f_p<1.5$, associated with regime R2, the values of $\Delta S_{\eta\eta}f_p/m_0$ are negative, indicating a continual loss of energy surrounding the spectral peak. The rate of this energy loss is shown to gradually increase with reducing effective water depth. Furthermore, in comparing this trend in milder bed slopes, as shown by Figure \ref{fig:delta_spec} (b), there is a greater rate of energy removal surrounding the peak frequency in shallower water. This supports the earlier observation made regarding a greater extent of nonlinear wave-wave interactions in the surf zone over milder slopes which shift energy away from the spectral peak. 
+
+In considering the superharmonic region, $f/f_p>1.5$, denoted by R1, we observe that the aforementioned nonlinear interactions result in an initial growth in superhamonic energy given by $\Delta S_{\eta\eta}f_p/m_0>0$. The rate at which this occurs is shown to increase with reducing effective water depth up to $k_pd\approx0.7$. Beyond this point, although superharmonic energy continues to grow, the rate at which this occurs begin to reduce. This is due to the increased prevalence of wave breaking in this region which limits the extent to which higher harmonics can be generated. In shallow water depths, $k_pd<0.4$, the effects of wave breaking dominate such that a loss in energy in region R1 is observed which becomes more negative towards the shoreline. In comparing this behaviour across bathymetries, there is a notable increase in the rate of superharmonic energy transfers in milder slopes, as shown in Figure \ref{fig:delta_spec} (b), compared to that observed in steeper slopes, as shown in Figure \ref{fig:delta_spec} (a). This further validates the comments made regarding the greater extent of nonlinear interactions in milder slopes. Moreover, the gain of energy within the superharmonic region in mild slopes occurs for $f>1.5f_p$ as observed in Figure \ref{fig:delta_spec} (b) around $k_pd=0.7$. Conversely, in steeper slopes, energy gains in the super harmonic region are only observed for $f>1.8f_p$. This provides justification for the observed lower frequency of the superharmonic peak in milder slopes, as shown previously in Figure \ref{fig:spectra_slope_kpd0.6}. 
+
+In analysing the subharmonic region, $f/f_p<0.7$, denoted by R3, the general trend is a greater rate of formation of subharmonic energy in reduced effective water depths, denoted by a greater value of $\Delta S_{\eta\eta}f_p/m_0$. However, the rate of this change is show to be most notably amplified in shallow water depths At this location, the energy transfers to subharmonics are far more localised such that they primarily occur for $f/f_p<0.2$. This highlights the importance of considering infragravity energy growth in design, particularly in the context of coastal infrastructure in shallower water depths where such effects dominate. 
+
+\subsection{Bispectral analysis}
+\label{ch:bispectra}
+Another aspect of interest is the nature of these wave-wave interactions in terms of the dominant nonlinear coupling modes. This is addressed through a Fourier bispectral analysis to quantify the interactions between different frequency components utilising the method of \citet{hasselmann1963bispectra}. This is achieved by adopting 1024 Hann-windowed records, which are overlapping by 50\%. This is conducted independently per realisation of the sea-state and results are averaged across realisations for statistical stability. As such, the bispectrum $B_{f_1,f_2}$ detects the phase-coupling between frequency components $f_1$ and $f_2$ in a triad. Given the dominance of triad wave-wave interactions over quadruplet wave-wave interactions in coastal waters \citep{smit2016evolution}, the utilisation of bispectral methods over higher order alternative is deemed appropriate. Figure \ref{fig:bispec_kpd} illustrates the evolution of the imaginary part of the bispectrum, providing information regarding the phasing of triad interactions. Positive values (red) of  $B_{f_1,f_2}$ denote a transfer of energy from $f_1$ and $f_2$ to the sum frequency $f_3=f_1+f_2$. Conversely, negative values (blue) of $B_{f_1,f_2}$ denote a transfer of energy from $f_3$ to $f_1$ and $f_2$. The colour intensity is a proxy of the magnitude of the energy transfers. At the offshore location, shown in Figure \ref{fig:bispec_kpd} (a), a clear positive peak is observed at $f_1=f_2=f_p$. This indicates self-self wave interactions at the primary frequency which is coupled to energy at $f_3=f_1+f_2 = 2f_p$. This interaction has been shown to result in the formation of a secondary peak in the superharmonic region in Figure \ref{fig:spectra_kpd} - \ref{fig:spectra_slope_kpd0.6}. Also evident in Figure \ref{fig:bispec_kpd} (a) is a strong negative peak at $f_1=0.875f_p$ and $f_2=0.175f_p$, which is coupled to the primary harmonic. This indicates a transfer of energy from the peak frequency to the subharmonic region, in line with the findings highlighted by Figure \ref{fig:delta_spec}. This interaction is responsible for the growth of the bound infragravity wave, as well as causing a downshift in the energy around the spectral peak. This has previously been explained by \citet{de2015nonlinear} in the context of mildly sloping beds.
+
+Further within the shoaling region, as shown in Figure \ref{fig:bispec_kpd} (b), the strength of the negative coupling at $f_1=0.875f_p$ and $f_2=0.175f_p$ is magnified. This highlights the generation of infragravity energy in the shoaling region through envelope modulation of the short wave group. In other words, the increased phase lag of the bound long wave behind the wave group during shoaling manifests in a transfer of energy from the primary to low frequency bound waves. This finding is in line with present literature \citep{list1992model, janssen2003long,battjes2004shoaling, VanDongeren2007}. Additionally, the strength of the self-self wave interaction at the spectral peak reduces. In other words, unlike what is observed offshore in Figure \ref{fig:bispec_kpd} (a), the interactions responsible for transferring energy away from the spectral in the shoaling region are not self-self interactions. Further within the shoaling region, as shown in Figure \ref{fig:bispec_kpd} (c), additional interactions become prevalent. Notably, a positive peak is observed at $f_1=1.75f_p$ and $f_2=0.875f_p$, signifying interactions at these frequencies which result in the broadening of the high frequency tail of the spectrum ($f>2.5f_p$). This occurs alongside negative interaction at $f_1=1.75f_p$ and $f_2=0.175f_p$, causing a transfer of energy from the secondary peak ($f=2f_p$). The strength of these two interactions are more magnified towards the end of the shoaling region (Figure \ref{fig:bispec_kpd} (d)). Here, higher order interactions are also evident positively at $f_1=f_2=1.75f_p$ and negatively at $f_1=2.625f_p$ and $f_2=0.175f_p$. Together, these act to shift energy to higher harmonic components. Within the surf zone, shown in Figure \ref{fig:bispec_kpd} (e), the extent of the phase coupling of all interactions is reduced. Specifically, interactions within the high frequency regime are diminished due to the dissipation of wave energy at this location. However, the positive interaction at $f_1=f_p$ and $f_2=0.175f_p$ is more evident. This indicates a shift of energy from the infragravity regime to the short wave regime. Such transfers were also observed in the surf zone in the work of \cite{de2016beach} on steep slopes. Close to the shoreline, shown in Figure \ref{fig:bispec_kpd} (f), only interactions between infragravity wave components are evident, yet their strength is significantly smaller compared to what is observed further offshore. 
+
+% The bispectrum may be normalised, referred to as the bicoherence $b^2_{f1,f_2}$, to provide insight into the normalised strength of the coupling of the interacting wave components. The normalisation is conducted in line with the work of \citet{collis1998higher}. Moreover, the biphase $\beta_{f_1,f_2}$ which measures the normlised phase of the interacting components, is calculated using the method of \citet{kim1979digital}.
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Bispec_S130_Tp1.4_Sp0.03.pdf}
+   \caption{Imaginary part of the bispectrum for sea-state B3 propagating over bed slope 1:30 in (a) $k_pd = 1.2$, (b) $k_pd = 1.0$, (c) $k_pd = 0.8$, (d) $k_pd = 0.6$, (e) $k_pd = 0.4$ and (f) $k_pd = 0.2$. }
+   \label{fig:bispec_kpd}
+\end{figure}
+
+To investigate the influence of the beach slope gradient, Figure \ref{fig:bispec_slope} compares the nature of wave interactions for a steep (left column) and mild (right column) bed slope. Following from the observations made in Figure \ref{fig:bispec_kpd}, at the start of the shoaling region, shown in Figure \ref{fig:bispec_slope} (a-b), two couplings dominate. This include a positive self-self interaction at the peak and a negative interaction between the primary and long wave components, with the later associated with the mechanism of shoaling of bound long waves. However, comparisons between steep and mild bathymetries indicate a stronger couplings in steeper bed slopes (note the different colour bar limits). Towards the end of the shoaling region, as shown in Figure \ref{fig:bispec_slope} (c-d), the additional higher order couplings observed in Figure \ref{fig:bispec_kpd} (c) are evident. However, once again, these are much weaker in milder slopes (Figure \ref{fig:bispec_slope} (d)) compared to steeper configurations (Figure \ref{fig:bispec_slope} (c)). However, the milder slope is associated with additional interactions that are not evident in steeper slopes. More specifically, a positive interaction at $f_1=1.225f_p$ and $f_2=0.175f_p$ is observed. This signifies an additional coupling which is responsible for the transfer of energy to higher harmonics. This is at a frequency below the second harmonic ($2f_p$) and as such provides evidence for downshift in the secondary peak in mild slopes as observed in Figure \ref{fig:spectra_slope_kpd0.6}. Additionally, it provides confirmation for the earlier hypothesis made regarding the variation in the rate of formation of second-order interaction kernels over varying bathymetries. Within the surf zone, shown by Figure \ref{fig:bispec_slope} (e) and (f), variations in the nature of the interactions become evident. Importantly, the couplings in steeper slopes (Figure \ref{fig:bispec_slope} (e)) are more localised. Conversely, milder slopes (Figure \ref{fig:bispec_slope} (f)), are associated with a greater number of nonlinear coupling modes such that the interaction peaks are less nuanced. This is also the case within the shoaling zone, as observed in Figure \ref{fig:bispec_slope} (d), demonstrating greater higher order couplings with infragravity energy. Moreover, negative interactions between higher harmonics $f_1>1.5f_p$ and infragravity components $f_2=0.175f_p$ are observed in steeper slopes, indicating a transfer of energy to higher frequencies. This highlights the importance of infragravity wave dissipation through transfers to high frequencies in steep slopes. Conversely, these interactions are positive in mild slopes, indicating that any dissipation of infragravity energy is instead due to infragravity wave breaking. 
+
+
+%Although infragravity-infragravity interactions are similar across the two slopes, in steep slopes (Figure \ref{fig:bispec_slope} (e)) interactions between infragravity waves and higher harmonics are associated with negative values ($f_1=1.575f_p$ and $f_2=0.175f_p$). Conversely, this coupling results in a positive interaction in mild slopes (Figure \ref{fig:bispec_slope} (f)). This means that in the surf zone over steeper slopes, the interactions between low frequency and high frequency waves results in a transfer of energy to the superharmonic region. Conversely, milder slopes 
+
+% As expected, the interactions are comparable offshore (Figure \ref{fig:bispec_slope} (a-b)), with a positive peak at the primary harmonic and a negative peak within the infragravity region, as previously demonstrated in Figure \ref{fig:bispec_kpd} (a). Within the shoaling region, shown in Figure \ref{fig:bispec_slope} (c-d), these interactions are less pronounced in milder slopes (Figure \ref{fig:bispec_slope} (d)) compared to steeper configurations (Figure \ref{fig:bispec_slope} (c)). Moreover, the positive interaction at $f_1=1.75f_p$ and $f_2=0.875f_p$ and negative interaction at $f_1=1.75f_p$ and $f_2=0.175f_p$ that manifest in shallower water are more pronounced for steeper bed slopes. These findings are further magnified in Figures \ref{fig:bispec_slope} (e-f). In shallow water interactions between sea-swell waves continues to be present in steeper slopes (Figure \ref{fig:bispec_slope} (g)). However, the dominance of infragravity energy in milder slopes results in only infragravity-infragravity interactions occurring in such bathymetries. This is in line with the observations of \citep{de2016beach}. 
+
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Bispec_Tp1.4_Sp0.03_slope.pdf}
+   \caption{Imaginary part of the bispectrum for sea-state B3 in (a-b) $k_pd = 1.2$, (c-d) $k_pd = 0.8$ and (e-f) $k_pd = 0.4$. The left and right column correspond to bed slope 1:15 and 1:80, respectively.}
+   \label{fig:bispec_slope}
+\end{figure}
+
+
+Further insight into the strength of nonlinear interactions is determined using the nonlinear energy exchange term, $S_{nl}$, determined through the integration of the imaginary part of the bispectrum as defined by \citet{herbers2000spectral}:
+
+\begin{equation}
+     S_{nl,f} = 3\pi \frac{\rho g f}{d} \Im \left( \sum_{f'=0}^f B(f',f-f') - 2 \sum_{f'=0}^f B(f',f) \right).
+\end{equation}
+
+Values of $S_{nl,f}<0$ and $S_{nl,f}>0$ indicate a loss and gain of energy, respectively, by frequency $f$. Figure \ref{fig:Snl_slope} compares the evolution of $S_{nl,f}$ with $k_pd$ for a (a) 1:15 and (b) 1:80 bed slope. Firstly, considering Figure \ref{fig:Snl_slope}, the nature of the energy exchanges can largely be discussed by considering three regions: the subharmonic ($f<0.7f_p$), peak ($0.7f_p\le f \le 1.5f_p$) and superharmonic ($f>1.5f_p$). At frequencies surrounding the spectral peak, energy exchanges result in a loss of energy, with the extent of these losses being greater with reducing effective water depth within the shoaling region ($k_pd>0.6$). Conversely, nonlinear exchanges result in a growth of energy within the sub and superharmonic region, with these transfers being stronger as waves undergo shoaling. Together, these observations reinforce the earlier findings regarding the transfer of energy from the peak to lower and higher frequencies through triad wave-wave interactions. Following wave breaking saturation, ($k_pd<0.6$), notable energy around the spectral peak  ($0.7f_p\le f \le 1.5f_p$) is lost. In shallow water ($k_pd<0.3$), the dominance of wave breaking also results in losses at higher wave frequencies ($0.5f_p \le f \le 3f_p$). Conversely, although energy gain around $f=2f_p$ is reduced or diminished post-breaking saturation, energy continues to be gained at higher harmonics $f>2.5f_p$ within the surf zone, provided the water depth is not too small ($k_pd\ge0.3$). 
+
+If the observations made in Figure \ref{fig:Snl_slope} (a) in relation to steep bed slopes is compared to those in mild slopes, as shown in Figure \ref{fig:Snl_slope} (b), several distinctions can be made. Although overall the pattern of energy exchange is similar, the strength of interactions, both positive and negative, are significantly weaker on milder bed slopes. Moreover, the gain of energy in the superharmonic region is more restricted into specific 'bands' surrounding the higher harmonic ($2f_p$, $3f_p$ etc.) in steeper slopes, whereas milder slopes exhibit more uniform gains and losses across the frequency domain. This indicates the prevalence of a greater number of nonlinear coupling modes in milder slope configurations, in line with the conclusions made in relation to Figure \ref{fig:bispec_slope}. Overall, it can be said that although steeper bed slopes are associated with more intense interactions, these are confined to fewer nonlinear coupling modes. Moreover, in line with the findings of \citet{rijnsdorp2022nonlinear}, energy is continuously being received within the infragravity band in steep slopes. Conversely, in mild slopes, although a gain in energy is observed initially, losses in this region are observed for $k_pd<0.3$. This signifies the occurrence of infragravity wave breaking over mild slope configurations, caused by a steepening of these low frequency components during their evolution \citep{lin2012infra}. 
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Snl_Tp1.4_Sp0.03.pdf}
+   \caption{Evolution of normalised nonlinear energy exchange term $S_{nl}/m_0T_{p,0}$ with $k_pd$ for sea-state B3 propagating over bed slope (a) 1:15 and (b) 1:80.}
+   \label{fig:Snl_slope}
+\end{figure}
+
+
+Further insight into the phase relationship of interacting wave components is obtained by considering the biphase defined as:
+
+\begin{equation}
+     \beta _{f_1,f_2} = \arctan\left( \frac{\Im\left(B_{f_1,f_2}\right)}{\Re\left(B_{f_1,f_2}\right)}\right),
+\end{equation}
+where the real ($\Re\left(B_{f_1,f_2}\right)$) and imaginary ($\Im\left(B_{f_1,f_2}\right)$) part of the bispectrum provide information regarding the skewness and asymmetry of the waves, respectively \citep{elgar1985observations}. The former defines the lack of vertical asymmetry (sharper crests and shallower troughs), whereas the later defines the lack of horizontal asymmetry (steeper front face compared to rear face). According to \citet{masuda1981note}, a zero biphase of the primary and its first harmonic denotes waves with a sharp peak and flat trough, but symmetric about the vertical axis. Conversely, a biphase of $-\frac{1}{2}\pi$ defines waves that are pitched forward exhibiting vertical asymmetry, but have zero skewness. Figure \ref{fig:biphase_slope} shows the evolution of $\beta_{f_p,2f_p}$ with $k_pd$. Overall, the results are consistent with theory such that the reduction in the effective water depth transitions the wave field from a vertically peaked profile offshore ($\beta_{f_p,2f_p}=0$) tending to a sawtooth shape with a steep forward face and gentle sloping rear face ($\beta_{f_p,2f_p}\to-\frac{1}{2}\pi$) in shallow water. Moreover, comparisons of the evolution across bed slope configurations highlights a stronger reduction in $\beta_{f_p,2f_p}$ in steeper slopes, resulting in more horizontally asymmetric profiles at the onshore location compared to mild slopes. 
+
+Overall, the findings of this section have highlighted notable discrepancies in terms of the nature of interactions across different bed slopes. Steep bed slopes are associated with stronger nonlinear interactions. Within the shoaling region, this manifests as a greater extent of energy transfers from the spectral peak to the sub- and super-harmonic region. Conversely, milder slopes are associated with weaker interactions but involve a greater number of coupling modes. This alongside the wider surf zone in mild bathymetries is associated with a greater rate of spectral evolution with respect to reductions in effective water depth in intermediate water. As such, wave fields propagating over milder slopes are broader in nature. In addition, the varying nature of the coupling modes results in a downshift in the spectral peak and secondary peaks in such bathymetries. 
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Biphase_1.0fp_2.0fp_Sp0.03_Tp1.4.pdf}
+   \caption{Evolution of the biphase $\beta_{f_p,2f_p}$ with $k_pd$ for sea-state B3 propagating. The colour of the line corresponds to the bed slope gradient. }
+   \label{fig:biphase_slope}
+\end{figure}
+
+
+
+\subsection{Spectral bandwidth effects} \label{ch:bandwidth}
+Sections \ref{ch:spectalevolution} and \ref{ch:bispectra} provided insight on the nature of nonlinear wave interactions that occur in coastal wave regimes. These act to modify the characteristics of the spectral bandwidth. This section will provide further insight into the mechanisms that govern this evolution. Spectral bandwidth effects may be investigated by considering the root-mean-squared wave height. This is defined spectrally as:
+\begin{equation}
+    H_{rms} = \sqrt{8m_0} = \frac{1}{\sqrt{2}} H_s.
+\end{equation}
+Alternatively, it may be defined according the time series of the surface elevation as:
+\begin{equation}
+    \hat{H}_{rms} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}H_i^2},
+\end{equation}
+where $H_i$ is the wave height of the $i$-th wave and $N$ is the total number of waves. The discrepancies between these formulations is a consequence of the breakdown of the narrow banded assumption. \citet{vandever2008influence} explains that the extent of this discrepancy is related to the magnitude of the spectral bandwidth. In order to demonstrate this behaviour, linear random wave simulations \citep{airy1845tides} are conducted for a range of Gaussian spectra of varying standard deviation, $\sigma$. Note that the spectra are truncated at low frequencies, given the limitations of both numerical and experimental wave makers to generate waves below this frequency range. These simulations are conducted in a deep water environment such that shoaling effects are negligible. Figure \ref{fig:Bandwidth_LRWT} (a) illustrates the energy spectra such that a smaller $\sigma$ value is associated with a more narrow banded spectrum. For each simulation, the ratio $\hat{H}_{rms}/H_{rms}$ is calculated and plotted against the standard deviation of the spectrum, $\sigma$, in Figure \ref{fig:Bandwidth_LRWT} (b). For more narrow banded spectra, the ratio approaches unity. However, for broader banded spectra discrepancies of more than 4\% are observed, even at the offshore location. 
+
+\begin{figure}
+	\centering
+		\includegraphics[scale=1]{LRWT_Hrms_S130_Tp1.40.pdf}
+	  \caption{$H_{rms}$ evolution based on LRWT. (a) Gaussian energy spectra for $\sigma=0.05, 0.25$ and $0.45$, shown in blue, red and black, respectively. (b) Variation in the ratio $\hat{H}_{rms}/H_{rms}$ with spectral standard deviation, $\sigma$. }
+      \label{fig:Bandwidth_LRWT} 
+\end{figure}
+
+If we now investigate this effect nonlinearly in the context of coastal waters utilising the SWASH simulations, we observe a strong dependence of this ratio on the local effective water depth and the offshore steepness. This is highlighted in Figure \ref{fig:Hrms_Sp} (a) which reflects the evolution of  $\hat{H}_{rms}/H_{rms}$ with reduced $k_pd$ for various offshore sea-state steepnesses. For each sea-state, the location of breaking saturation is denoted by circular markers. If we begin by considering the offshore location, denoted by L1, we observe that the ratio is dependent on the sea-state steepness such that mild seas have a ratio less than unity, whereas the converse is true in more extreme seas. Given that the sea-states modelled are based on a peak enhancement factor of $\gamma=2.5$, which is relatively broad banded, based on the findings in Figure \ref{fig:Bandwidth_LRWT} we expect a ratio of $\hat{H}_{rms}/H_{rms}<1$ at the offshore location. Although this is the case in milder seas ($S_p \le0.03$), in steeper seas  ($S_p\ge0.04$), breaking is initiated as early as the offshore location, as shown by the circular markers. \citet{padilla2017transfer} explains that energy is often removed from higher frequency components during the breaking process. This can be observed spectrally in Figure \ref{fig:Hrms_Sp} (b) which illustrates the normalised energy spectrum at the offshore location. We observe a reduction in the energy at the spectral peak in combination with a less pronounced tail in steeper seas. Thus, the selective removal of energy from the high frequency band of the spectrum results in a narrowing of the spectral bandwidth, hence increasing the ratio $\hat{H}_{rms}/H_{rms}$ to above unity.
+
+Referring back to Figure \ref{fig:Hrms_Sp} (a), as waves propagate to shallower water depths, the increased local steepness of the waves during the shoaling process enhances the prevalence of wave breaking effects. In fact, at location L2 in $k_pd=0.50$, all sea-states are shown to have reached breaking saturation. As such, the ratio for all cases is greater than one. These effects are highlighted in Figure \ref{fig:Hrms_Sp} (c) which considers the normalised energy spectra at L2.  The significant dissipation of energy from the spectral peak and from higher frequencies through the breaking process act to facilitate in the narrowing of the spectrum. The dependence of this trend on the initiation of breaking is further supported by the circular markers where earlier breaking is associated with an earlier local maximum in $\hat{H}_{rms}/H_{rms}$. However, the reduction in the effective water depth is also associated with a greater extent of nonlinear wave-wave interactions which acts to increase the energy in the infragravity region. This effect acts to broaden the spectrum. Hence, the effects of wave breaking and nonlinear interactions oppose one another in terms of the relative narrowing and broadening of the energy spectrum, respectively. At location L2, we observe that the effect of the former outweighs the latter, resulting in a positive ratio of $\hat{H}_{rms}/H_{rms}$ for all sea-states. However, the formation of infragravity energy dominates in shallow water such that $\hat{H}_{rms}/H_{rms}<1$ for all sea-states at location L3. In investigating the energy spectrum at this location shown by Figure \ref{fig:Hrms_Sp} (d), it is evident that most of the energy in the spectrum is associated with the low frequency region. Furthermore, the relative magnitude of the subharmonic peak is greater in steeper sea-states, indicating a greater extent of nonlinear wave-wave interactions. Moreover, there is a direct correlation between the magnitude of the infragravity peak and the ratio $\hat{H}_{rms}/H_{rms}$, such that the greater subharmonic energy is associated with a lower value of $\hat{H}_{rms}/H_{rms}$ and a more broad-banded spectrum. 
+
+
+\begin{figure} 
+    \centering
+    \includegraphics{Hrms_ratio_Sp_S130_Tp1.40.pdf}
+    \caption{(a) Evolution in the ratio  $\hat{H}_{rms}/H_{rms}$, with reducing effective water depth, $k_pd$. The location of breaking saturation is indicated by circular markers. Normalised energy spectrum, $S_{\eta\eta}f_p/m_0$, at location (b) L1: $k_pd=1.22$, (c) L2: $k_pd=0.50$ and (d) L3: $k_pd=0.20$. Results correspond to a bed slope 1:30 and $T_p=$\SI{1.4}{\second}. The colour of the line corresponds to the offshore sea-state steepness, $S_p$.}
+    \label{fig:Hrms_Sp}
+\end{figure}
+
+The observations made in Figure \ref{fig:Hrms_Sp} are further supported by considering the evolution of spectral bandwidth parameters with reduced effective water depth, as shown in Figure \ref{fig:Bandwidth_normalised}. \citet{LonguetHiggins1975} proposes the spectral bandwidth, $\nu$ defined as
+
+\begin{equation}
+    \nu = \sqrt{\frac{m_0(\eta)m_2(\eta)}{m_1(\eta)^2}-1},
+\end{equation}
+
+where the n-th spectral moment, $m_n$ is defined by Equation \ref{eq:m0}.  Another aspect of interest is the `peakedness' of the spectrum defined by \citet{goda1970numerical} as
+\begin{equation}
+    Q_p = \frac{2\int_0^\infty f S_{\eta\eta}^2(f) df}{m_0(\eta)^2}.  \label{eq:Qp}
+\end{equation}
+
+\begin{figure}
+	\centering
+		\includegraphics[scale=1]{LRWT_S130_Tp1.40.pdf}
+	  \caption{Variation in normalised bandwidth parameters with effective water depth, $k_pd$, for bed slope gradient 1:30 and $T_p=$ \SI{1.4}{\second}. The colour of the line corresponds to the offshore sea-state steepness, $S_p$. }
+      \label{fig:Bandwidth_normalised} 
+\end{figure}
+
+ For each measure of spectral bandwidth, the fully nonlinear values obtained by SWASH, denoted by a $N$ superscript, are normalised by the corresponding value obtained from linear simulations, denoted by a $(1)$ superscript. Thus, the evolution of normalised bandwidth parameters indicate the further changes in bandwidth beyond what is predicted by linear theory. Considering the evolution of $\nu^N/\nu^{(1)}$, for all sea-states, there is a global trend of increased spectral bandwidth with reduced $k_pd$. More notably, the extent of this increase is more pronounced in steeper sea-states. Similarly, in considering the evolution of $Q^N_p/Q^{(1)}_p$, steeper sea-states are shown to have a greater value offshore. As demonstrated by Equation \ref{eq:Qp}, the parameter $Q_p$ places a greater weighting to the high frequencies in the spectrum. As such, the greater values of $Q^N_p/Q^{(1)}_p$ in steeper sea-states offshore indicates a greater extent of superharmonic energy in such seas, in line with the conclusions made on a greater extent of nonlinear interactions as shown in Section \ref{ch:bispectra}. This is followed by a greater reduction in $Q^N_p/Q^{(1)}_p$ with reducing $k_pd$ compared to milder sea-states, indicating a greater extent of high frequency dissipation due to breaking. As such, steeper sea-states are observed to have a lower value of $Q^N_p/Q^{(1)}_p$ at the onshore location. If the ratio of $\hat{H}_{rms}/H_{rms}$ was dependent on bandwidth alone, then we would expect the evolution of the curves in Figure \ref{fig:Hrms_Sp} (a) to be monotonic, in a similar manner to the trends shown in Figure \ref{fig:Bandwidth_normalised}. However, the divergence of the results in Figure \ref{fig:Hrms_Sp} (a) from this trend indicates that the relative magnitude of sub- and super-harmonic energy in the spectrum also plays a critical role. 
+
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Hrms_short_Tp1.40_Sp0.03.pdf} 
+   \caption{(a-c) Evolution of the ratio  $\hat{H}_{rms}/H_{rms}$ with reduced effective water depth, $k_pd$. (d-f) Normalised energy spectra at $k_pd=$ 1.2, 0.5, and 0.2, shown in solid, dashed and dotted lines, respectively. (g-f) Variation of the normalised moments with reduced effective water depth, $k_pd$, for three selected frequency bands. All results shown correspond to sea-state B3. Columns (from left to right) correspond to a bed slope of S1:10,  S1:30 and S1:80, respectively. }
+   \label{fig:Hrms_slope}
+\end{figure}
+
+Having established the importance of the offshore sea state steepness on the spectral bandwidth, the subsequent effect of interest is the role of the bed slope gradient. Figure \ref{fig:Hrms_slope} (a) and (b) illustrate the evolution of the ratio of $\hat{H}_{rms}/H_{rms}$ with reduced $k_pd$, for a bed slope of 1:10 and 1:80, respectively. We observe a greater increase in $\hat{H}_{rms}/H_{rms}$  initially in milder slopes, resulting in a greater global maxima. To examine the driver for this effect, we can analyse the normalised energy spectra as shown in Figure \ref{fig:Hrms_slope} (c-d) for bed slopes of 1:10 and 1:80, respectively. The spectra is plotted at $k_pd=1.2,0.5,0.2$, associated with locations L1, L2 and L3, respectively. Although the spectra are comparable offshore at L1, the resultant energy spectra in L2 is dependent on the underlying bed slope. In steep slopes, as shown in Figure \ref{fig:Hrms_slope} (c), most of the spectral energy remains at the spectral peak with an infragravity peak and secondary peak at higher harmonics starting to form. In contrast, milder slopes exhibit a less pronounced spectral peak with a less prominent peak at the second harmonic. This is in line with the findings presented in Section \ref{ch:spectra} such that the wider surf zone and greater number of nonlinear coupling modes in milder slopes results in a greater extent of energy transfer from the spectral peak and a greater spread of energy within the superharmonic region. In considering shallow water denoted by L3, greater energy content is observed in the infragravity region in milder slopes. To quantify these discrepancies, we consider the evolution of the zero-th order spectral moment, $m_0$. More specifically, we divide the energy spectrum into several frequency bands and evaluate the relative contribution of $m_0$ per frequency band relative to the total value of the moment, $m_{0,i}/m_0$.  This ratio is shown in Figure \ref{fig:Hrms_slope} (e) and (f) for bed slopes of 1:10 and 1:80, respectively. The contributions to the subharmonic, peak and superharmonic frequency bands are shown in blue, red and black, respectively. The energy in the peak is shown to gradually reduce with reducing effective water depth due to the combined effect of nonlinear wave-wave interactions that shift energy away from the spectral peak, and the effects of wave breaking, which removes spectral energy. The energy in the subharmonic region is shown to initially increase gradually with reducing effective water depth; however, the increase is more abrupt in shallow water where significant increases are observed. Furthermore these increases are observed to be more notable in milder slopes. In considering the superharmonic energy, this is shown to initially increase due to nonlinear interactions that shift energy from the peak to this region. However, the dominant effect of wave breaking in shallow water act to reduce this energy content subsequently. In comparing the ratio of $\hat{H}_{rms}/H_{rms}$ shown in Figure \ref{fig:Hrms_slope} (a-b) to the corresponding normalised moments in Figure \ref{fig:Hrms_slope} (e-f), several trends are deduced. The location of the global maximum in the ratio $\hat{H}_{rms}/H_{rms}$ corresponds to the location associated with the greatest relative superharmonic contribution. This effect initially outweighs the contributions from the infragravity region. However, in shallow water, the reduction in superharmonic energy in conjunction with the spike in infragravity contributions, results in a reduction in $\hat{H}_{rms}/H_{rms}$. Additionally, the relative magnitude of the local maxima and minima in Figure \ref{fig:Hrms_slope} (a-b) are in direct correlation with the magnitude of the moment contributions in Figure \ref{fig:Hrms_slope} (e-f).
+
+\begin{figure}
+	\centering
+		\includegraphics[scale=1]{Bandwidth_Tp1.40_Sp0.03.pdf}
+	  \caption{Variation in bandwidth parameters with effective water depth, $k_pd$, for sea-state B3. The colour of the line corresponds to the bed slope gradient. }
+      \label{fig:Bandwidth_slope} 
+\end{figure}
+
+The findings shown in Figure \ref{fig:Hrms_slope} may be further substantiated by considering the evolution of spectral bandwidth parameters with reduced effective water depth for sea-state B3, as shown in Figure \ref{fig:Bandwidth_slope}. The colour of the line corresponds to the bed slope gradient. The evolution of $\nu$ is shown to monotonically increase with reducing $k_pd$, indicating a broadening of the energy spectrum. This increase is observed to be more notable in milder sea-states. The greater number of nonlinear couplings in such bathymetries facilitates a greater broadening in the spectral shape, with differences being more notable within the surf zone ($k_pd<0.6$). Considering the evolution of $Q_p$, we observe an initial increase with reducing $k_pd$ in milder slopes, indicating that the nonlinear wave interactions that result in the formation of superharmonic energy dominate in such cases. However, the more abrupt bathymetry change in steep slopes does not allow for this effect to be manifested. Instead a monotonic reduction in $Q_p$ is observed. In shallow water, the values of $Q_p$ are lower in milder slopes, indicating a more notable removal of energy from higher frequencies through the breaking process. 
+
+
+
+Much of the present work adopt the concept of self-similarity such that the spectral evolution is described using a few characteristic length scales. Following from the local equilibrium formulation of \cite{phillips1958equilibrium}, \cite{kitaigordskii1975phillips} developed this concept for wind-wave growth. This concept is readily applied in deep water contexts \citep{hasselmann1973measurements} and extended to to include finite water depth effects by \cite{Bouws1985}. Although these formulations integrate a water depth dependence, no implication of the bed slope is included. However, the findings of this section have highlighted notable variations in the nature of the spectral evolution when the bed slope angle is modified. This highlights a gap in present formulations at capturing the effects presented in this work. 
+
+
+\section{Integral parameters}
+\label{ch:integral}
+This section addresses the evolution of key integral parameters as a function of the wave steepness (Figure \ref{fig:skewkurt_sp}) and the bed slope gradient (Figure \ref{fig:skewkurt_slope}). Figure \ref{fig:skewkurt_sp} (a) shows the evolution of the significant wave height defined as 
+\begin{equation}
+    H_s = 4\sqrt{m_0(\eta)}.
+\end{equation}
+
+In mild seas, $S_p=0.01$, $H_s$ remains relatively constant for most of the spatial domain, with reductions observed around $k_pd=0.4$, corresponding to the location of breaking saturation. This is shown in Figure \ref{fig:skewkurt_sp} (b) where this location corresponds to the maximum mean crest height, $\overline{\eta_c}$. As the sea-state steepness is increased, the location of breaking saturation occurs in deeper effective water depths, resulting in an earlier reduction in the significant wave height, $H_s$, shown in Figure \ref{fig:skewkurt_sp} (a), and an earlier location at which the maximum mean crest height, $\overline{\eta_c}$, is observed, as shown in Figure \ref{fig:skewkurt_sp} (b). To consider the evolution of wave kinematics we define the significant horizontal velocity, $u_s$, as
+
+\begin{equation}
+\label{eq:us}
+    u_s = 4\sqrt{m_0(u)},
+\end{equation} 
+and the significant vertical velocity, $w_s$, as
+\begin{equation}
+\label{eq:ws}
+    w_s = 4\sqrt{m_0(w)}.
+\end{equation} 
+These are plotted, in Figure \ref{fig:skewkurt_sp} (c) and (d), respectively. Consistent with the definition in Equation \ref{eq:m0}, the integral parameters of $u$ and $w$ presented in this section correspond to measurements at the free surface. Overall, an increase in $u_s$ is observed with reducing $k_pd$. This because the reduction in water depth is associated with an increase in the wave number and an increase in the scaling of horizontal velocity components. Local maxima, however, are observed at the location of breaking saturation, as defined by \ref{fig:skewkurt_sp} (a) and (b). Thus, the occurrence of breaking, which is inherently a dissipative process, acts to locally reduce the magnitude of horizontal velocities. However, in shallow water, the effects associated with a lack of dispersion dominate, resulting in an increase in $u_s$ close to the shoreline. Conversely, the evolution of $w_s$  exhibits a general reduction with reducing water depth, where notable reductions are observed following wave breaking onset. In fact, the evolution following breaking onset is shown to converge across sea-states. In other words, the vertical velocity of waves in a breaking-dominated wave field are only governed by the local water depth.   
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Skewkurt_Tp1.4_S130.pdf}
+    \caption{Evolution of integral wave parameters with effective water depth, $k_pd$ for sea-states B propagating over bed slope 1:30. The colour of the line corresponds to the sea-state steepness, $S_p$.}
+    \label{fig:skewkurt_sp}
+\end{figure}
+
+
+Figure \ref{fig:skewkurt_sp} (e), (g) and (i) show the evolution of the skewness defined as 
+ \begin{equation}
+\label{eq:skewness}
+\lambda_3(X) = \frac{\overline{\left(X(t) - \overline{X(t)}\right)^3}}{\sigma_X^3},
+\end{equation}
+where $\sigma_X$ refers to the standard deviation of $X$ and the over bars reflect statistical averaging. The skewness defines the extent of asymmetry of the waves due to the presence of second-order nonlinearities. Considering $\lambda_3(\eta)$ shown in Figure \ref{fig:skewkurt_sp} (e), an increase is observed as waves shoal, resulting from the formation of bound triad interactions which transfer energy to higher harmonics. This enhances the asymmetry of the surface elevation evident as sharper crests and shallower troughs. However, during wave breaking, the turbulence generated acts to redistribute energy in the spectrum (as shown in Figure \ref{fig:spectra_kpd}) and randomise the phases. As such, organised bound-harmonic skewness is reduced following the onset of wave breaking, occurring in deeper effective water depths for steeper sea-states. An aspect to highlight is the negative magnitudes of $\lambda_4(\eta)$ observed following breaking onset for extreme seas ($S_p=0.05$). This negative excess kurtosis signifies a distribution which is flatter than than of a Gaussian, indicating a suppression of extreme events, characteristic of heavily broken surf-zone waves. 
+
+The skewness of the horizontal velocity, shown in Figure \ref{fig:skewkurt_sp} (g), follows a similar behaviour to that of the surface elevation. In this context, a larger skewness of the horizontal velocity implies stronger velocities at the crest in the onshore direction along with weaker relative velocities at the trough in the offshore direction \citep{stokes1847theory}. Given that more skewed surface elevations are associated with higher crests and shallower troughs, it is expected that the skewness of horizontal velocities will follow a similar trend. \citet{lawrence2021statistical} has shown similar findings both experimentally and numerically for waves over a shoal. For both surface elevations and horizontal velocities, the maximum skewness is observed at the breaking saturation point. Although steeper sea-states have greater skewness offshore, their earlier breaking saturation results in greater skewness of mild sea-states in shallow water. 
+
+Conversely, the trends in the evolution of the skewness of the vertical velocity in Figure \ref{fig:skewkurt_sp} (i) exhibits differences. The skewness of the vertical velocity, $\lambda_3(w)$, measures whether the upward or downward velocity components are more dominant. When weakly nonlinear waves shoal, the bound waves change the phase and amplitude of vertical motions. Since the vertical velocity is the time-derivative of vertical displacement phase-shifted by $\pi$, the nonlinearities induced during the shoaling process are evident in the skewness of vertical velocities. However, unlike $\lambda_3(\eta)$ and $\lambda_3(u)$, the evolution of the skewness of the vertical velocity does not exhibit a reduction following breaking onset. Instead, a general increase is observed with reducing water depth. This is because the occurrence of plunging or collapsing breakers result in the formation of high speed vertical jets occur which have a downward impact jet and upward splash/ air-entrained ejection. These are intermittent and intense, acting to maintain high values of skewness of vertical velocities in the post-breaking region. As expected, the importance of these effects is greater in steeper sea-states, leading to larger values of $\lambda_3(w)$, across the effective water depths considered. 
+
+Figure \ref{fig:skewkurt_sp} (f), (h) and (j) show the evolution of the excess kurtosis defined as 
+\begin{equation}
+\label{eq:kurtosis}
+\lambda_4(X) = \frac{\overline{\left(X(t) - \overline{X(t)}\right)^4}}{\sigma_X^4} - 3.
+\end{equation}
+This denotes the peakedness of the distribution, including effects of second- and third-order bound contributions and third-order quasi-resonant wave–wave interactions \citep{fedele2016real}. The importance of the later is expected to be minimal in coastal zones. As such, the bound wave contribution caused by triad wave-wave interactions is expected to dominate. In light of this, the evolution of the $\lambda_4(u)$ follows similar trends to that of $\lambda_4(\eta)$, where a local maximum is observed at the breaking location. However, in the surf zone, a secondary maxima in $\lambda_4(\eta)$ is seen, which does not occur for $\lambda_4(u)$. 
+
+Conversely, $ \lambda_4(w)$ demonstrates an increase with reducing $k_pd$, with notable values in shallow water. This is inline with the observations made regarding the evolution of $\lambda_3(w)$. The formation of large intermittent vertical bursts in the form of downward splash-down jets, upward ejections and bubble plume collapse results in a heavier tail in the distribution of $w$, indicating more extreme outliers and hence very large magnitudes of $ \lambda_4(w)$. Moreover, it should also be noted that the magnitude of skewness and kurtosis of the wave kinematics is generally higher than that of surface elevations across the effective water depth range investigated. 
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Skewkurt_Tp1.4_Sp0.03.pdf}
+    \caption{Evolution of integral wave parameters with effective water depth, $k_pd$, for sea-state B3. The colour of the line corresponds to the bed slope gradient.}
+    \label{fig:skewkurt_slope}
+\end{figure}
+
+Following a similar layout to Figure \ref{fig:skewkurt_sp}, Figure \ref{fig:skewkurt_slope} demonstrates the influence of the bed slope on the evolution of integral wave parameters. Breaking saturation is achieved in marginally deeper effective water depths in milder slopes, as shown in Figure \ref{fig:skewkurt_slope} (a). Moreover, given the greater spatial distance associated with such bathymetries, the reduction in the significant wave height post-breaking is greater in milder slopes, shown in both Figure \ref{fig:skewkurt_slope} (a) and (b). The evolution of the significant horizontal velocity reflects similar trend, shown in Figure \ref{fig:skewkurt_slope} (c), with steeper slopes in fact exhibiting no reduction in the significant horizontal velocity within the surf zone. Conversely, the significant vertical velocity, shown in Figure \ref{fig:skewkurt_slope} (d) demonstrates a negligible dependence on bed slope. Instead, the evolution is driven by depth-limited dispersion effects. 
+
+Add comment on the breaker height theory of \citep{battjes1974surf}:
+ \begin{equation}
+     H_b=\gamma d
+     \label{eq:breaker}
+ \end{equation}
+ where $H_b$ is the breaker height,  $\gamma = 1.16N_I^{0.22}$ and $N_I=\frac{\tan \beta}{\sqrt{H_0/\lambda_0}}$ is the surf similarity parameter, commonly referred to as the Iribarren number. 
+
+
+ \cite{Janssen2007} and \cite{mostert2020inertial} observed an increase in the dissipation rate (per unit length of breaking wave) with increasing bed slope, with plunging breakers being more prevalent. In mild slope, more spilling breakers and dissipation continues over a larger cross-shore distance. This results in a total dissipation (spatially integrated) which is higher over milder bed slopes. \cite{ting1996dynamics} have observed these effects for spilling breakers, which contrast the earlier findings for plunging breakers which exhibit a narrow spatial extent of dissipation \cite{ting1995dynamics}. Total dissipation = rate x width x duration. Mild slopes have lower rate but wider surf zone and after breaking, continued dissipation through turbulence . 
+
+
+ 
+The skewness of the surface elevation (Figure \ref{fig:skewkurt_slope} (e)) and horizontal velocity (Figure \ref{fig:skewkurt_slope} (g)) follow similar trends. The greater strength of nonlinear interactions over steep slopes explained in Section \ref{ch:spectra}, results in greater magnitudes of $\lambda_3(\eta)$ and $\lambda_3(u)$ within the shoaling zone. Conversely, the wider surf zone and greater number of nonlinear couplings in milder slopes facilitates the formation of higher order wave components which manifest as larger magnitudes of skewness in the surf zone. The kurtosis of the surface elevation (Figure \ref{fig:skewkurt_slope} (f)) and horizontal velocity (Figure \ref{fig:skewkurt_slope} (h)) generally exhibit similar behaviour. However, in steeper slopes, more prominent reductions in the surf zone are observed, indicating more prominent breaking effects which are captured by the dynamic component of the kurtosis measure. 
+
+
+The skewness of vertical velocities, shown in Figure \ref{fig:skewkurt_slope} (i), increase more significantly in steeper slopes. This is because the more abrupt bathymetry changes result in a greater occurrence of intermittent vertical motions such as jets. This behaviour is also evident in the evolution of the kurtosis of vertical velocities, shown in Figure \ref{fig:skewkurt_slope} (j). Unlike the observations in Figure \ref{fig:skewkurt_slope} (e-h), these increases are monotonic in the coastal zone. 
+
+
+The final point to address in relation to the evolution of skewness and kurtosis, is their depth-variation. Figure \ref{fig:skewkurt_profile} (a) and (b) show the profile of $\lambda_3(u)$ and $\lambda_4(u)$ at selected spatial locations. For the sea-state shown (B5), breaking saturation occurs at $k_pd\approx 0.8$ as previously shown in Figure \ref{fig:skewkurt_sp} (a) and (b). As such, magnitudes of $\lambda_3(u)$ and $\lambda_4(u)$ at the surface are observed to increase between $k_pd=1.2$ and $k_pd=0.9$, following by a reduction between $k_pd=0.9$ and $k_pd=0.4$. 
+
+
+  Overall, both $\lambda_3(u)$ and $\lambda_4(u)$ are observed to reduce with depth, with values approaching zero or even negative in some cases. This implies stronger orbital motions associated with large forward velocities under the wave crest, leading to more positively skewed horizontal velocities at the surface. Lower in the water column, velocity fluctuations become more symmetric (or negatively skewed) which reduce both the skewness and kurtosis. More specifically, in Figure \ref{fig:skewkurt_profile} (a), values of $\lambda_3(u)$ at the bed are more negative at the offshore location, indicating a greater prominence of offshore-directed horizontal velocity components, associated with the return flow occurring at this location. In shallow water, the extent of offshore-directed horizontal flow components reduces, resulting in positive values of $\lambda_3(u)$ near the bed. 
+
+ Considering the profile of $\lambda_4(u)$ shown in Figure \ref{fig:skewkurt_profile} (b), converse trends in the influence of reduced $k_pd$ are observed for valued of $\lambda_4(u)$ lower in the water column. The kurtosis of horizontal velocity near the bed becomes more negative in shallow water (prior to breaking onset). This implies less extreme fluctuations in the distribution relative to a Gaussian. Together with the findings of Figure \ref{fig:skewkurt_profile} (a), this indicates a flow in shallow water dominated by intermittent bursts of high momentum fluid sweeping down to the bed but without extreme turbulence spikes. This has implications for sediment transport, bed shear stress and mixing near the bed \citep{hoefel2003wave, hsu2004effects, ruessink2007modeling}. Following breaking onset, the profiles of both $\lambda_3(u)$ and $\lambda_4(u)$ become near vertical, signifying a reduction in their depth dependence.
+
+As a whole, the profiles of $\lambda_3(u)$ and $\lambda_4(u)$ are heavily dependent on the occurrence of wave shoaling and wave breaking. This is in contrast to the profile of $\lambda_3(w)$ and $\lambda_4(w)$ which are near vertical throughout the water column, with variations only evident in the vicinity of the bed. This is a consequence of the constraint imposed by the bottom boundary on the evolution of the vertical velocity component. As such, the extent of increase in $\lambda_3(w)$ and $\lambda_4(w)$ in the vicinity of the bed is more prominent in shallow waters. Given the more intuitive behaviour of $\lambda_3(w)$ and $\lambda_4(w)$, figures showing their profiles are not included for conciseness. 
+
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Skewkurt_profile_Tp1.4_S130_Sp0.05.pdf}
+    \caption{Profile of (a) skewness and (b) (excess) kurtosis of horizontal velocity, $u$ for sea-state B5 propagating over bed slope 1:30. The colour of the line corresponds to the local effective water depth, $k_pd$.}
+    \label{fig:skewkurt_profile}
+\end{figure}
+
+
+\section{Zero-crossing statistics}
+\label{ch:zerocross}
+To investigate the statistics of wave kinematics in further detail, this section considers the properties of zero-crossing wave parameters. This involves conducting a zero-crossing analysis independently on the time history of the water surface elevation, $\eta$, horizontal velocity, $u$, and the vertical velocity, $w$. Through this, three parameters are defined: $\eta_c$, $u_c$ and $w_c$ corresponding to the crests in the surface elevation, horizontal and vertical velocity, respectively. Linearly, $u_c$ is in phase with $\eta_c$. Likewise, $w_c$ is in phase with the point of zero-upcrossing of the surface elevation, respectively. This is also generally the case in the context of the present simulations. However, the presence of nonlinearities may result in minor phase differences between the expected and actual location of the local maxima in $u(t)$ and $w(t)$ relative to $\eta(t)$. This justifies the use of the present method to ensure local maxima in the kinematics are investigated, which are of interest in practical applications.
+
+\begin{figure}
+    \centering
+    \includegraphics[]{Exceedance_contour_slope130.pdf}
+    \caption{Evolution of probability of exceedance of (a-c) $H$, (d-f) $\eta_c$, (g-i) $u_c$ and (j-l+) $w_c$ for waves propagating over bed slope 1:30. Columns from left to right correspond to sea-states B1, B3 and B5, respectively. }
+    \label{fig:exceedance_contour}
+\end{figure}
+
+To investigate the dependence of the effective water depth further, Figure \ref{fig:exceedance_contour} shows the evolution of the probability of exceedance of (a-c) $\eta_c$, (d-f) $u_c$ and (g-i) $w_c$ with $k_pd$ in the form of contours. Firstly, considering the evolution of $\eta_c$, for a given probability of exceedance, an increase is observed with reducing $k_pd$ due to the effects of wave shoaling. This occurs up to the location of wave breaking upon which a reduction is observed subsequently. Comparing this trend across sea-states of increasing steepness, we observe an earlier occurrence of wave breaking for a given exceedance probability. Given that smaller probabilities of exceedance are associated with larger waves, breaking saturation occurs in deeper effective water depth with reducing probability of exceedance. Similar findings are concluded in terms of the evolution of $u_c$. Previously in the analysis of Figure \ref{fig:skewkurt_sp} (c), an overall increase in $u_s$ is observed with reducing $k_pd$, with only a minor dip following breaking occurrence. Although $u_c$ remains relatively constant with reducing $k_pd$ for large probabilities of exceedance, the extent of reduction in $u_c$ post-breaking is magnified in the tail of the distribution. In the shallowest water depths, an increase in $u_c$ is observed, associated with the regrouping of broken waves. Considering the evolution of $w_c$ in Figure \ref{fig:exceedance_contour} (d-f), overall similar trends to those outlined in relation to $u_c$ are observed within the shoaling region. However, the increase in $w_c$ is far more localised near the breaking location, whereas the increase in $u_c$ is more gradual. Moreover, following breaking onset, significant reductions in $w_c$ are observed, driven by the lack of dispersion in shallow water depths. 
+
+
+
+Figure \ref{fig:uc} shows the probability of exceedance of (a) $\eta_c$ and (b) $u_c$ for sea-states of increasing steepness, $S_p$, in the surf zone. At this location, the limiting effects of wave breaking become evident in moderate to extreme seas ($S_p>0.03$) such that significant dissipation is observed at the tail of the distribution. Given that the largest waves in a sea-state break first, the waves in the tail of the distribution in Figure \ref{fig:uc} (a) will break and dissipate energy. As such, they will be associated with larger probabilities of exceedance further downstream. This redistribution of broken waves in crest height statistics has been explained by \citet{karmpadakis2020average}. If we compare these observations to those concerning $u_c$ shown in Figure \ref{fig:uc} (b), similar effects are evident by the hump in the distribution at low probabilities of exceedance. Importantly, the extent of these breaking effects is more magnified in the context of horizontal crest velocities compared to crest heights, with the distribution of $u_c$ becoming near vertical for $Q<10^{-1}$. As such, it may be deduced that breaking more greatly redistributes horizontal crest velocities compared to crest heights. 
+
+\begin{figure}
+    \centering
+    \includegraphics[]{uc_slope130.pdf}
+    \caption{Probability of exceedance of (a) $\eta_c$ and (b) $u_c$ in $k_pd=0.5$ for sea-states B propagating over bed slope 1:30. The colour of the line corresponds to the sea-state steepness, $S_p$. }
+    \label{fig:uc}
+\end{figure}
+
+
+Finally, the implications of the bed slope on the evolution of the kinematic parameters of interest for $Q=10^{-3}$ is shown in Figure \ref{fig:exceedance_slope}. Within the shoaling region ($k_pd>0.8$), the greater strength of nonlinear interactions in steeper bed slopes initially as outlined in Section \ref{ch:spectra} results in a greater increase in $\eta_c$, $u_c$ and $w_c$ across such bathymetries. Following breaking saturation ($k_pd<0.8$), milder slopes are associated with a wider surf zone and thus experience greater reductions in $\eta_c$, $u_c$ and $w_c$ in this region. Overall, for a given sea-state and effective water depth, steeper bathymetries are associated with greater crest heights and kinematics at the free surface. The key distinction is the behaviour of $u_c$ in shallow water depths. Although mild slopes exhibit a monotonic reduction in $u_c$ within the surf zone, for steeper slope configurations, $m\le30$, increases are observed in shallow water, with the extent of the increase being more pronounced in steeper bathymetries. 
+
+\begin{figure}
+    \centering
+    \includegraphics[]{exceedance_Q10_3.pdf}
+    \caption{Evolution of (a) $H$, (b) $\eta_c$, (c) $u_c$ and (d) $w_c$ associated with a probability of exceedance, $Q=10^{-3}$, for sea-state B3. The colour of the line corresponds to the bed slope gradient.}
+    \label{fig:exceedance_slope}
+\end{figure}
+
+\section{Conclusion}
+The present work utilises the non-hydrostatic wave-flow model, SWASH, to conduct simulations of uni-directional irregular waves propagating over various uniform bed slopes. The extensive offshore sea-state conditions investigated cater to the investigation of the dominant mechanisms that govern coastal wave evolution. More specifically, the implications of the offshore sea-state steepness, bed slope angle and local effective water depth, on the nature of the nonlinear evolution of surface elevations and kinematics is established. 
+
+Investigation into the spectra of horizontal velocities has highlighted the heightened presence of nonlinear interactions in shallower water, resulting in notable secondary sub- and super-harmonic peaks, in line with the findings of previous works in the context of surface elevation spectra. In the shoaling region, the strength of interactions is larger in steeper bed configurations. However, the greater number of nonlinear coupling modes alongside the wider surf zone in mild slopes results in a greater magnitude of nonlinear energy exchanges further inshore. Conversely, the spectra of vertical velocities exhibit a flattening in the spectral tail with reducing water depth, driven by the lack of dispersion in shallow water. The sensitivity of the spectra to this effect is amplified in steeper sea-states, resulting in an overall broader spectral shape inshore. Moreover, given the varying nature of the interactions across bed slopes, the location of the primary and secondary peak in both the surface elevation, horizontal and vertical velocity spectra is observed at lower frequencies in milder slopes. Within the infragravity region, energy is continuously gained with reductions in water depth in steep slopes. However, the importance of infragravity wave breaking becomes more apparent in mild slopes. Analysis into the biphase has demonstrated more asymmetric waves, associated with a steeper front face, in steep slopes compared to mild configurations. 
+
+% Dominant infragravity generation mechanism?
+% Infragravity wave dissipation?
+
+The evolution of key integral parameters are investigated. We define the significant horizontal and vertical velocity. The former exhibits an increase with reducing water depth, with a local maxima occurring at the location of breaking saturation. Conversely, the significant vertical velocity reduces with reducing water depth, albeit with notable reductions observed following breaking saturation. The evolution of the skewness and kurtosis of horizontal velocities follows similar trends to the equivalent parameters associated with surface elevations, with local maxima occurring around the breaking location. Conversely, the skewness and kurtosis of vertical velocities exhibit different behaviour, with an increase observed as effective water depth is reduced. This is a consequence of the ubiquitous occurrence of plunging and collapsing breakers in shallow water. Overall, greater magnitudes of skewness and kurtosis of horizontal and vertical velocities are observed relative to surface elevations, indicating a greater dependence of kinematics on nonlinear evolutions in the wave field. Moreover, investigations into the implications of the bed slope have shown greater skewness and kurtosis of surface elevation and horizontal velocity in the surf zone over milder slopes, reinforcing the earlier finding of stronger occurrence of nonlinear wave interactions in such bathymetries. Conversely, the abrupt depth transition in steeper slopes results in greater skewness and kurtosis of vertical velocities, manifesting in a greater occurrence of intermittent vertical motions such as jets.
+
+The kinematics are examined further by considering the distribution of zero-crossing statistics. During the shoaling process, increases in horizontal and vertical crest velocities are observed, with the later being more localised around the location of breaking saturation. The greater strength of nonlinear interactions in steeper slopes in this region result in greater magnitudes of zero-crossing quantities. Following breaking onset, a reduction in the horizontal velocity at the crest is observed for more extreme waves. The reductions in the vertical velocity at the crest, however, is more pronounced, emphasising the lack of dispersion in shallow water depths. In comparison to crest height distributions, the distribution of horizontal crest velocities are more strongly impacted by breaking effects, resulting in a greater extent of wave redistribution. Moreover, the greater nonlinear energy transfers in milder slopes within the surf zone manifest as greater reductions in zero-crossing quantities following breaking onset.  
+
+The findings of this work have provided new insight into the physical mechanisms of wave evolution in the coastal zone, utilising an extensive set of numerical simulations to draw insight into the properties of surface elevations and kinematics. This is achieved through comprehensive analysis into both spectral and statistical representations. 
+
+
+%% The Appendices part is started with the command \appendix;
+%% appendix sections are then done as normal sections
+% \appendix
+
+
+% \backsection[Supplementary data]{\label{SupMat}Supplementary material and movies are available at \\https://doi.org/10.1017/jfm.2019...}
+
+\backsection[Acknowledgements]{The authors wish to acknowledge the financial support received by Umniya Al Khalili from the Department of Civil and Environmental Engineering at Imperial College London through the Skempton Scholarship. The authors also acknowledge \citet{HPC} for providing access to the high-performance computing facilities utilised in this research.}
+
+
+\backsection[Declaration of interests]{The authors report no conflict of interest.}
+
+\backsection[Data availability statement]{Data will be made available on request.}
+
+\backsection[Author ORCIDs]{U. Al Khalili, https://orcid.org/0009-0005-6161-9039; M. Christou, https://orcid.org/0000-0002-6816-5448; I. Karmpadakis, https://orcid.org/0000-0003-0984-1466}
+
+% \backsection[Author contributions]{Authors may include details of the contributions made by each author to the manuscript'}
+
+
+\bibliographystyle{jfm}
+\bibliography{Bibliography}
+
+
+\end{document}
